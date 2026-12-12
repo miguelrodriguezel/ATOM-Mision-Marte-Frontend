@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "projects": {
+    "atom": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "outputPath": {
+              "base": "dist",
+              "browser": ""
+            },
+            "styles": [
+              "src/styles.css"
+            ],
+            "assets": [
+              {
+                "input": "public",
+                "glob": "**/*"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

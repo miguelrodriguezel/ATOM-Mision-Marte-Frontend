@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATOM: Mission Mars — Project presentation</title><style>
+*{box-sizing:border-box}body{margin:0;background:#08151f;color:#d4e3e4;font:16px Arial,sans-serif}header,nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 4vw}a{color:#a9eed7}main{max-width:1400px;margin:auto}.slide img{width:100%;height:auto;display:block}.slide details{padding:14px 4vw;font-size:13px;line-height:1.7;color:#9eb7bc}button{background:#eeb280;color:#132732;border:0;border-radius:4px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.4}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8f6ce;outline-offset:4px}header span{font-size:12px;letter-spacing:2px}header a{font-size:13px}nav{justify-content:center}details p{overflow-wrap:anywhere}@media print{@page{size:landscape;margin:0}header,nav,details{display:none!important}.slide{display:block!important;break-after:page}.slide img{width:100vw;height:100vh;object-fit:contain}body{background:#10212c}}</style></head><body><header><span>ATOM / MISSION MARS</span><a href="/ATOM-Presentacion.pptx" download>Download editable PowerPoint</a><a href="/">Play the prototype</a></header><main><section class="slide" aria-label="Slide 1 of 7" ><img src="/slides/1.png" alt="ATOM
+Mission Mars: A first-person exploration game
+where equipment choices shape the mission."><details><summary>Sources and notes</summary><p>Prototype screenshots from ATOM. The robot and rescue are fictional. Team identity should be added before submission.</p></details></section>
+<section class="slide" aria-label="Slide 2 of 7" hidden><img src="/slides/2.png" alt="Learning mission tradeoffs: Students can explore space through play.
+ATOM makes resource choices visible.
+
+Extra equipment increases mass.
+A risky route consumes more energy.
+A successful repair depends on preparation."><details><summary>Sources and notes</summary><p>This slide describes the educational objective and implemented mechanics, not a measured educational outcome.</p></details></section>
+<section class="slide" aria-label="Slide 3 of 7" hidden><img src="/slides/3.png" alt="Five places, one expedition: 01   Earth lab: configure and test ATOM
+02   Spacecraft: select a landing site and brake
+03   Mars basin: choose a route and collect evidence
+04   Canyon: recover logs and locate the rover
+05   Field workshop: isolate, adjust and verify"><details><summary>Sources and notes</summary><p>Implemented five-map game flow. Physical Xbox hardware was not available for validation.</p></details></section>
+<section class="slide" aria-label="Slide 4 of 7" hidden><img src="/slides/4.png" alt="Preparation changes the mission: 26 kg payload limit
+100-credit equipment budget
+
+An extended battery lowers energy use.
+A survey sensor improves sample rewards.
+A precision actuator speeds up repair.
+Reinforced protection reduces terrain damage."><details><summary>Sources and notes</summary><p>Numbers are fictional design values. The default robot chassis contributes 8 kg to the game payload calculation.</p></details></section>
+<section class="slide" aria-label="Slide 5 of 7" hidden><img src="/slides/5.png" alt="NASA terrain becomes gameplay: Mars Global Surveyor / MOLA
+MEGT90N000EB.IMG, version 2.0
+
+41 Ã— 81 regional elevation samples
+16 pixels per degree (~3.7 km per cell)
+
+The data shapes terrain and the planning map."><details><summary>Sources and notes</summary><p>NASA PDS dataset MGS-M-MOLA-5-MEGDR-L3-V1.0. DOI 10.17189/1519460. Source https://pds-geosciences.wustl.edu/missions/mgs/megdr.html. Public /data/FUENTES.md documents byte order, crop coordinates, SHA-256, interpolation and transformations.</p></details></section>
+<section class="slide" aria-label="Slide 6 of 7" hidden><img src="/slides/6.png" alt="Science worth finding: Recovered logs reveal NASA mission history.
+
+An optional fictional base asks the player to
+restore solar power, seal the oxygen circuit
+and recirculate greenhouse water.
+
+The final report records choices and discoveries."><details><summary>Sources and notes</summary><p>Perseverance: https://www.nasa.gov/news-release/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/ . Ingenuity first flight: https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/ . Screenshot from ATOM.</p></details></section>
+<section class="slide" aria-label="Slide 7 of 7" hidden><img src="/slides/7.png" alt="Playable prototype: Angular + Three.js + Node.js
+
+NASA PDS data and reproducible extraction
+A downloadable scientific log
+Five maps with equipment and route decisions
+
+AI assistance: OpenAI Codex for code, writing,
+tests and procedural design."><details><summary>Sources and notes</summary><p>Project URL: https://atom-mision-marte-joche.joseangel6634.chatgpt.site . The owner must grant judges access before submitting. AI use is disclosed. Libraries: Angular, Three.js and Express. No competition entry was submitted.</p></details></section></main><nav aria-label="Slide navigation"><button id="prev" disabled>Previous</button><span id="count" aria-live="polite">1 / 7</span><button id="next">Next</button></nav><script>let index=0;const slides=[...document.querySelectorAll('.slide')],prev=document.querySelector('#prev'),next=document.querySelector('#next');function show(n){index=Math.max(0,Math.min(6,n));slides.forEach((s,i)=>s.hidden=i!==index);prev.disabled=index===0;next.disabled=index===6;document.querySelector('#count').textContent=(index+1)+' / 7'}prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft')show(index-1)});</script></body></html>

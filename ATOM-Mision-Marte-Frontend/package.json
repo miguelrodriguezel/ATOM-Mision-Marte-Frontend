@@ -1,0 +1,25 @@
+{
+  "name": "atom-mision-marte-frontend",
+  "version": "4.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "ng build",
+    "start": "npx --yes serve dist -l 3000",
+    "test": "node --import ./tests/resolve-ts.mjs --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "rxjs": "*",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.0.0",
+    "@angular/cli": "^21.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.0"
+  }
+}

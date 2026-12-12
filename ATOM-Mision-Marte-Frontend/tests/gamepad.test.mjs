@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {stick,PadReader} from '../src/gamepad.ts';
+const pad=(buttons=[],axes=[0,0,0,0])=>({index:0,id:'Xbox test',connected:true,mapping:'standard',axes,buttons:Array.from({length:17},(_,i)=>({pressed:buttons.includes(i),value:buttons.includes(i)?1:0}))});
+test('neutral sticks ignore hardware drift',()=>{assert.deepEqual(stick(.1,-.1),[0,0]);assert.deepEqual(stick(NaN,0),[0,0])});
+test('analog response preserves direction and caps diagonal speed',()=>{const [x,y]=stick(1,1);assert.ok(Math.abs(Math.hypot(x,y)-1)<1e-10);assert.ok(stick(.5,0)[0]>0&&stick(.5,0)[0]<1);assert.deepEqual(stick(0,-1),[0,-1])});
+test('button edges fire once per press, even while held',()=>{const reader=new PadReader();assert.ok(reader.read([pad([2])]).pressed.has(2));assert.equal(reader.read([pad([2])]).pressed.size,0);reader.read([pad()]);assert.ok(reader.read([pad([2])]).pressed.has(2))});
+test('standard Xbox trigger indices and axes are mapped independently',()=>{const s=new PadReader().read([pad([6,7],[0,-1,1,0])]);assert.equal(s.brake,1);assert.equal(s.boost,1);assert.deepEqual(s.move,[0,-1]);assert.deepEqual(s.look,[1,0])});
+test('disconnect clears held actions and permits reconnection',()=>{const reader=new PadReader();reader.read([pad([0])]);assert.equal(reader.read([null]),null);assert.ok(reader.read([pad([0])]).pressed.has(0))});
+test('unknown layouts do not trigger incorrect controls',()=>{assert.equal(new PadReader().read([{...pad([0]),mapping:''}]),null)});
